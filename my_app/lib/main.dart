@@ -31,11 +31,44 @@ class MyAppState extends State<MyApp>{
   @override
   Widget build(BuildContext context){
     return MaterialApp(
+      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.red)),
+      debugShowCheckedModeBanner: false,
       title: 'flutter Listview',
       home: Scaffold(
-        backgroundColor: bg,
         appBar: AppBar(
-          title: Text('listview'),
+          toolbarHeight: 50,
+          leading: IconButton(
+            iconSize: 15,
+            onPressed: (){}, 
+            icon: Icon(Icons.more_horiz),
+            style: IconButton.styleFrom(
+              backgroundColor: Colors.grey,
+              foregroundColor: Colors.white,
+              minimumSize: Size(10, 10),
+            ),
+          ),
+          elevation: 10,
+          actions: [
+            IconButton(
+              iconSize: 15,
+              onPressed: (){}, 
+              icon: Icon(Icons.photo_camera),
+              style: IconButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: Colors.grey,
+                minimumSize: Size(10, 10),
+              ),
+            ),
+            IconButton(
+              iconSize: 15,
+              onPressed: (){}, 
+              icon: Icon(Icons.add),
+              style: IconButton.styleFrom(
+                minimumSize: Size(10, 10),
+                backgroundColor: Colors.green,
+              ),
+            )
+          ],
         ),
         body: pages[pageIndex],
         bottomNavigationBar: NavigationBar(
